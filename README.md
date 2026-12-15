@@ -36,6 +36,7 @@ tag from it (`TOWNS`), so each signup still gets two Kit tags:
 |---|---|
 | 302 site signup (homepage forms) | 26302972 |
 | 302 Montana ads signup (`/montana/`) | 26302973 |
+| Great West Engineering Holiday Trivia Dec 15 2026 Signups (`/gwe/`) | 27425283 |
 | Town - Helena | 26302974 |
 | Town - Townsend | 26302975 |
 | Town - Missoula | 26302976 |
@@ -52,6 +53,11 @@ got its most populous ZIP (Helena 59601, Townsend 59644, Missoula 59801,
 Bozeman 59718). Those say which town, not where the person lives. To send a show's email, use the town tag, or filter on
 the ZIP field for a town without a tag. To give a new town its own tag,
 create it in Kit and add a row to `TOWNS` in `site.js`.
+
+A page for one night's handbills is a copy of `montana/index.html` in its
+own short folder, with a new Kit tag in `data-source` and its own
+`data-lead`, added to `PAGES` in `build.js` so its show list stays current.
+`/gwe/` is the first (a company party's trivia night, 2026-12-15).
 
 `site.js` and `styles.css` are loaded with `?v=N`; bump it when a change
 to them must reach visitors together with the HTML.

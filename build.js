@@ -25,7 +25,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const PAGES = ['index.html', 'montana/index.html'];
+const PAGES = ['index.html', 'montana/index.html', 'gwe/index.html'];
 const MANUAL_EVENTS = path.join(__dirname, 'manual-events.json');
 const EB = 'https://www.eventbriteapi.com/v3';
 const AFF = '302site'; // Eventbrite's channel report shows site-driven orders under this code
