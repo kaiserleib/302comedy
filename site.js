@@ -5,10 +5,11 @@
    and a ZIP code. The ZIP is stored in Kit's custom field "Zip code"
    (fields[zip_code]), so a show's email can go to everyone within reach of
    the venue, wherever we book next. Each signup also gets two tags: a
-   `Town - …` tag worked out from the ZIP (townTag below), which keeps new
+   `Town - …` tag worked out from the ZIP (townTags below), which keeps new
    signups in step with subscribers who only have a town, and the source in
    data-source (26302972 "302 site signup" on the homepage, 26302973
-   "302 Montana ads signup" on /montana/).
+   "302 Montana ads signup" on /montana/, 28051823 "302 Bay Area ads signup"
+   on /bay-area/).
 
    A confirmed signup sends Meta a Lead with the form's data-lead as
    content_name, so ad-driven signups can be told apart on the shared pixel. */
@@ -24,9 +25,14 @@
         ['26302976', /^(5980[1-8]|59812|59823|59834|59847|59851)$/],   // Missoula, Bonner, Frenchtown, Lolo
         ['26302977', /^(5971[45789]|5977[12]|59730|59741)$/]           // Bozeman, Belgrade, Gallatin Gateway, Manhattan
     ];
-    function townTag(zip) {
-        for (var i = 0; i < TOWNS.length; i++) if (TOWNS[i][1].test(zip)) return TOWNS[i][0];
-        return /^59/.test(zip) ? '26302978' : '26302979';   // elsewhere in Montana : outside Montana
+    /* San Francisco, the Peninsula, San Jose, the East Bay, the North Bay and
+       Santa Cruz. These people also keep "Outside Montana", because the
+       Montana emails leave that tag out. */
+    var BAY_AREA = /^(94[013-9]|95[014])/;
+    function townTags(zip) {
+        for (var i = 0; i < TOWNS.length; i++) if (TOWNS[i][1].test(zip)) return [TOWNS[i][0]];
+        if (/^59/.test(zip)) return ['26302978'];                       // elsewhere in Montana
+        return BAY_AREA.test(zip) ? ['28051830', '26302979'] : ['26302979'];   // Bay Area, outside Montana
     }
 
     document.querySelectorAll('.list-form').forEach(function (form) {
@@ -48,7 +54,7 @@
                 return;
             }
             var body = new FormData(form);
-            body.append('tags[]', townTag(zip.value));
+            townTags(zip.value).forEach(function (tag) { body.append('tags[]', tag); });
             body.append('tags[]', form.getAttribute('data-source'));
             var button = form.querySelector('button');
             button.disabled = true;

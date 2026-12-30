@@ -9,8 +9,8 @@
  *     <!-- shows:start <scope> --> ... <!-- shows:end -->
  *
  * in each page listed in PAGES. Scopes: "montana", "road" (everything
- * outside Montana), "montana-compact" (the ad landing page) and "jsonld"
- * (schema.org data for search engines).
+ * outside Montana), "montana-compact" and "bayarea-compact" (the ad landing pages)
+ * and "jsonld" (schema.org data for search engines).
  *
  * If Eventbrite can't be reached the script exits non-zero and leaves the
  * pages alone: a stale list is better than an empty one, and site.js hides
@@ -25,7 +25,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const PAGES = ['index.html', 'montana/index.html', 'gwe/index.html'];
+const PAGES = ['index.html', 'montana/index.html', 'gwe/index.html', 'bay-area/index.html'];
 const MANUAL_EVENTS = path.join(__dirname, 'manual-events.json');
 const EB = 'https://www.eventbriteapi.com/v3';
 const AFF = '302site'; // Eventbrite's channel report shows site-driven orders under this code
@@ -182,6 +182,17 @@ function jsonld(events) {
   return `    <script type="application/ld+json">${json}</script>`;
 }
 
+function compact(events) {
+  if (!events.length) return '';
+  return `        <section class="next">
+            <p class="kicker">On sale now</p>
+            <ul class="rows">\n${events.slice(0, 6).map(row).join('\n')}\n            </ul>
+        </section>`;
+}
+
+// Same ZIPs as BAY_AREA in site.js. A California venue with no ZIP counts.
+const inBayArea = e => e.region === 'CA' && (!e.postal || /^(94[013-9]|95[014])/.test(e.postal));
+
 const SCOPES = {
   montana(events) {
     const shows = events.filter(e => e.region === 'MT');
@@ -201,14 +212,8 @@ const SCOPES = {
         </div>
     </section>`;
   },
-  'montana-compact'(events) {
-    const shows = events.filter(e => e.region === 'MT').slice(0, 6);
-    if (!shows.length) return '';
-    return `        <section class="next">
-            <p class="kicker">On sale now</p>
-            <ul class="rows">\n${shows.map(row).join('\n')}\n            </ul>
-        </section>`;
-  },
+  'montana-compact': events => compact(events.filter(e => e.region === 'MT')),
+  'bayarea-compact': events => compact(events.filter(inBayArea)),
   jsonld,
 };
 

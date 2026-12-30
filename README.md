@@ -1,7 +1,7 @@
 # 302comedy.com
 
 Static site on GitHub Pages (`main`, root). No build step for the design:
-edit `index.html`, `montana/index.html`, `styles.css`, `site.js` directly.
+edit `index.html`, `montana/index.html`, `bay-area/index.html`, `styles.css`, `site.js` directly.
 
 ## Show listings
 
@@ -36,6 +36,7 @@ tag from it (`TOWNS`), so each signup still gets two Kit tags:
 |---|---|
 | 302 site signup (homepage forms) | 26302972 |
 | 302 Montana ads signup (`/montana/`) | 26302973 |
+| 302 Bay Area ads signup (`/bay-area/`) | 28051823 |
 | Great West Engineering Holiday Trivia Dec 15 2026 Signups (`/gwe/`) | 27425283 |
 | Town - Helena | 26302974 |
 | Town - Townsend | 26302975 |
@@ -43,6 +44,7 @@ tag from it (`TOWNS`), so each signup still gets two Kit tags:
 | Town - Bozeman | 26302977 |
 | Town - Elsewhere in Montana | 26302978 |
 | Town - Outside Montana | 26302979 |
+| Town - Bay Area (always with Outside Montana) | 28051830 |
 
 The ZIP is the real record and the town tags are a convenience. Only
 signups from 2026-11-26 on (and buyers who answered the checkout ZIP
@@ -64,7 +66,10 @@ to them must reach visitors together with the HTML.
 
 ## Ads
 
-`/montana/` is the landing page for the Montana list ads (noindex). Both
-pages load Meta pixel `317548785478560`; a confirmed signup fires `Lead`
-with `content_name` `302-site-hero`, `302-site-band` or `302-montana-ads`.
+`/montana/` is the landing page for the Montana list ads and `/bay-area/`
+for the Bay Area ones (both noindex; ad images in `ads/`). A Bay Area ZIP on
+any form gets "Town - Bay Area" as well as "Town - Outside Montana", because
+the Montana emails leave out the second one. All pages load Meta pixel `317548785478560`; a confirmed signup fires `Lead`
+with `content_name` `302-site-hero`, `302-site-band`,
+`302-montana-ads` or `302-bayarea-ads`.
 Campaign details and results live in `../auto-comedy-producer-bot/ads_log.md`.
